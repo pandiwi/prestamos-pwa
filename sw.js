@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prestacontrol-pwa-v7';
+const CACHE_NAME = 'prestacontrol-pwa-v8';
 const PRECACHE_URLS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
