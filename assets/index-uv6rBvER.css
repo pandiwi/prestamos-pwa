@@ -18,3 +18,4 @@
 .whitespace-nowrap{white-space:nowrap}.w-24{width:6rem}.w-16{width:4.5rem}.w-32{width:8rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}@media(min-width:640px){.sm\:flex-nowrap{flex-wrap:nowrap}}
 .grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.text-sky-600{color:#0284c7}.dark .dark\:text-sky-400{color:#38bdf8}
 .block{display:block}.gap-2\.5{gap:.625rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}@media(min-width:768px){.md\:block{display:block}}
+.cursor-pointer{cursor:pointer}.select-none{user-select:none}.hover\:opacity-90:hover{opacity:.9}.hover\:underline:hover{text-decoration-line:underline}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
