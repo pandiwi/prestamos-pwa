@@ -162,7 +162,7 @@ Error generating stack: `+o.message+`
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */const Hs=ze("X",[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]]),_f="2.3.0";function Pf(g){if(!("serviceWorker"in navigator))return()=>{};let N=!0;return navigator.serviceWorker.getRegistration().then(f=>{!f||!N||(f.waiting&&g(),f.addEventListener("updatefound",()=>{const U=f.installing;U&&U.addEventListener("statechange",()=>{U.state==="installed"&&navigator.serviceWorker.controller&&N&&g()})}),f.update().catch(()=>{}))}),()=>{N=!1}}async function Zu(){if(!navigator.onLine)return"offline";if("serviceWorker"in navigator)try{const g=await navigator.serviceWorker.getRegistration();g&&(await g.update(),g.waiting&&g.waiting.postMessage({type:"SKIP_WAITING"}))}catch{}if("caches"in window)try{const g=await caches.keys();await Promise.all(g.map(N=>caches.delete(N)))}catch{}return window.location.reload(),"updating"}const zf="prestacontrol_offline_db",$n="state_store",bl="app_state_v1",rc={loans:[],settings:{currencySymbol:"S/",theme:"light"}};function lc(){return new Promise((g,N)=>{const f=indexedDB.open(zf,1);f.onupgradeneeded=()=>{f.result.objectStoreNames.contains($n)||f.result.createObjectStore($n)},f.onsuccess=()=>g(f.result),f.onerror=()=>N(f.error)})}async function Mf(){try{const g=await lc(),N=await new Promise(f=>{const L=g.transaction($n,"readonly").objectStore($n).get(bl);L.onsuccess=()=>f(L.result??null),L.onerror=()=>f(null)});if(N&&Array.isArray(N.loans))return N}catch{}try{const g=localStorage.getItem(bl);if(g){const N=JSON.parse(g);if(N&&Array.isArray(N.loans))return N}}catch{}return rc}async function Lf(g){try{localStorage.setItem(bl,JSON.stringify(g))}catch{}try{const N=await lc();await new Promise((f,U)=>{const L=N.transaction($n,"readwrite");L.objectStore($n).put(g,bl),L.oncomplete=()=>f(),L.onerror=()=>U(L.error)})}catch{}}function Bn(g){const N=g.payments.reduce((f,U)=>f+U.amount,0);return Math.round(N*100)/100}function st(g){return Math.max(0,Math.round((g.amount-Bn(g))*100)/100)}function Un(g){if(st(g)<=.009)return"paid";const f=new Date().toISOString().slice(0,10);return g.dueDate&&g.dueDate<f?"overdue":Bn(g)>0?"partial":"pending"}let __hideAmt=!1;function fe(g,N="S/",forceShow=!1){return __hideAmt&&!forceShow?`${N} ••••`:`${N} ${g.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2})}`}function Mr(g){if(!g)return"";const[N,f,U]=g.split("-");return`${U}/${f}/${N}`}function qu(g,N,f,cfg){
+ */const Hs=ze("X",[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]]),_f="2.3.1";function Pf(g){if(!("serviceWorker"in navigator))return()=>{};let N=!0;return navigator.serviceWorker.getRegistration().then(f=>{!f||!N||(f.waiting&&g(),f.addEventListener("updatefound",()=>{const U=f.installing;U&&U.addEventListener("statechange",()=>{U.state==="installed"&&navigator.serviceWorker.controller&&N&&g()})}),f.update().catch(()=>{}))}),()=>{N=!1}}async function Zu(){if(!navigator.onLine)return"offline";if("serviceWorker"in navigator)try{const g=await navigator.serviceWorker.getRegistration();g&&(await g.update(),g.waiting&&g.waiting.postMessage({type:"SKIP_WAITING"}))}catch{}if("caches"in window)try{const g=await caches.keys();await Promise.all(g.map(N=>caches.delete(N)))}catch{}return window.location.reload(),"updating"}const zf="prestacontrol_offline_db",$n="state_store",bl="app_state_v1",rc={loans:[],settings:{currencySymbol:"S/",theme:"light"}};function lc(){return new Promise((g,N)=>{const f=indexedDB.open(zf,1);f.onupgradeneeded=()=>{f.result.objectStoreNames.contains($n)||f.result.createObjectStore($n)},f.onsuccess=()=>g(f.result),f.onerror=()=>N(f.error)})}async function Mf(){try{const g=await lc(),N=await new Promise(f=>{const L=g.transaction($n,"readonly").objectStore($n).get(bl);L.onsuccess=()=>f(L.result??null),L.onerror=()=>f(null)});if(N&&Array.isArray(N.loans))return N}catch{}try{const g=localStorage.getItem(bl);if(g){const N=JSON.parse(g);if(N&&Array.isArray(N.loans))return N}}catch{}return rc}async function Lf(g){try{localStorage.setItem(bl,JSON.stringify(g))}catch{}try{const N=await lc();await new Promise((f,U)=>{const L=N.transaction($n,"readwrite");L.objectStore($n).put(g,bl),L.oncomplete=()=>f(),L.onerror=()=>U(L.error)})}catch{}}function Bn(g){const N=g.payments.reduce((f,U)=>f+U.amount,0);return Math.round(N*100)/100}function st(g){return Math.max(0,Math.round((g.amount-Bn(g))*100)/100)}function Un(g){if(st(g)<=.009)return"paid";const f=new Date().toISOString().slice(0,10);return g.dueDate&&g.dueDate<f?"overdue":Bn(g)>0?"partial":"pending"}let __hideAmt=!1;function fe(g,N="S/",forceShow=!1){return __hideAmt&&!forceShow?`${N} ••••`:`${N} ${g.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2})}`}function Mr(g){if(!g)return"";const[N,f,U]=g.split("-");return`${U}/${f}/${N}`}function qu(g,N,f,cfg){
   const U=N.filter($=>$.direction==="lent"&&st($)>.009),L=N.filter($=>$.direction==="borrowed"&&st($)>.009),b=U.reduce(($,Z)=>$+st(Z),0),ne=L.reduce(($,Z)=>$+st(Z),0),K=Math.round((b-ne)*100)/100;
   const tone=(cfg&&cfg.waTone)||"friendly",payInfo=((cfg&&cfg.myPaymentInfo)||"").trim();
   const header=tone==="direct"?`Resumen de cuentas — ${g}:`:tone==="summary"?`Hola ${g} 👋, resumen rápido de saldo:`:`Hola ${g} 👋, te paso el resumen de cuentas:`;
@@ -254,18 +254,23 @@ function sumAmountsInNotes(rawText) {
   for (const raw of lines) {
     let line = raw.trim();
     if (!line) continue;
-    // Strip WhatsApp prefix, dates, and times so we never sum dates/hours
+    // Ignorar líneas de resumen (Total:, Subtotal:, Suma:, Saldo:) para no duplicar
+    if (/^(?:total|sub\s*-?\s*total|suma|saldo|neto)\b\s*[:=\-]?/i.test(line)) continue;
+    // Quitar prefijo WhatsApp, precios unitarios entre paréntesis (ej. (S/ 55 c/u)), fechas y horas
     line = line
       .replace(/^\[?\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?\s*m\.?)?\]?\s*(?:-\s*)?[^:]{1,40}:\s*/i, "")
+      .replace(/\([^)]*(?:c\/u|cada\s+uno|x\s*\d|\d\s*x)[^)]*\)/gi, " ")
       .replace(/\b20\d{2}-\d{2}-\d{2}\b/g, " ")
       .replace(/\b\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?\b/g, " ")
       .replace(/\b\d{1,2}\s*(?:de\s+)?(?:ene|enero|feb|febrero|mar|marzo|abr|abril|may|mayo|jun|junio|jul|julio|ago|agosto|sep|set|sept|septiembre|setiembre|oct|octubre|nov|noviembre|dic|diciembre)\.?(?:\s+(?:de\s+)?20\d{2})?/gi, " ")
       .replace(/(?:a\s+las\s+)?\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?\s*m\.?)?/gi, " ");
-    const cm = line.match(/([+-])?\s*(?:S\/.?\s*|US?\$\s*|\$\s*)(\d+(?:[.,]\d{1,2})?)|([+-])?(\d+(?:[.,]\d{1,2})?)\s*(?:soles|sol|s\/.?|usd)\b/i);
+    // Si hay uno o varios montos con moneda explícita, tomar el ÚLTIMO (el subtotal real de la línea)
+    const currMatches = [...line.matchAll(/([+-])?\s*(?:S\/.?\s*|US?\$\s*|\$\s*)(\d+(?:[.,]\d{1,2})?)|([+-])?(\d+(?:[.,]\d{1,2})?)\s*(?:soles|sol|s\/.?|usd)\b/gi)];
     let sign = 1, val = null;
-    if (cm) {
-      if ((cm[1] || cm[3]) === "-") sign = -1;
-      val = parseFloat((cm[2] || cm[4]).replace(",", "."));
+    if (currMatches.length > 0) {
+      const last = currMatches[currMatches.length - 1];
+      if ((last[1] || last[3]) === "-") sign = -1;
+      val = parseFloat((last[2] || last[4]).replace(",", "."));
     } else {
       const nm = line.match(/(?:^|\s)([+-])?(\d+(?:[.,]\d{1,2})?)(?=$|[\s,.;:!?])/);
       if (nm) {
