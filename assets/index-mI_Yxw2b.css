@@ -45,10 +45,14 @@
 .shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.2),0 8px 10px -6px rgba(0,0,0,.15)}
 .w-10{width:2.5rem}.h-1{height:.25rem}.mt-2\.5{margin-top:.625rem}.mx-auto{margin-left:auto;margin-right:auto}.pt-1\.5{padding-top:.375rem}
 .w-7{width:1.75rem}.h-7{height:1.75rem}
-.loan-accent-lent{border-left:4px solid #10b981}
-.loan-accent-borrowed{border-left:4px solid #f43f5e}
-.loan-accent-overdue{border-left:4px solid #f59e0b}
-.loan-accent-paid{border-left:4px solid rgba(16,185,129,.35)}
+.loan-accent-lent{border-left:4px solid #10b981!important}
+.loan-accent-borrowed{border-left:4px solid #f43f5e!important}
+.loan-accent-overdue{border-left:4px solid #f59e0b!important}
+.loan-accent-paid{border-left:4px solid rgba(16,185,129,.4)!important}
+.dark .loan-accent-lent{border-left:4px solid #34d399!important}
+.dark .loan-accent-borrowed{border-left:4px solid #fb7185!important}
+.dark .loan-accent-overdue{border-left:4px solid #fbbf24!important}
+.dark .loan-accent-paid{border-left:4px solid rgba(52,211,153,.4)!important}
 .av-emerald{background:#d1fae5;color:#047857}.dark .av-emerald{background:rgba(16,185,129,.18);color:#6ee7b7}
 .av-indigo{background:#e0e7ff;color:#4338ca}.dark .av-indigo{background:rgba(99,102,241,.2);color:#a5b4fc}
 .av-sky{background:#e0f2fe;color:#0369a1}.dark .av-sky{background:rgba(14,165,233,.2);color:#7dd3fc}
