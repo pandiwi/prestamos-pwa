@@ -65,3 +65,21 @@
 .pc-modal-anim{animation:pcModalIn .2s ease-out}
 .pc-toast-anim{animation:pcToastIn .18s ease-out}
 .pc-card-anim{transition:transform .15s ease,border-color .15s ease}
+
+/* v2.3.2 True Black (AMOLED) dark mode — zero blue tint */
+.dark,.dark body{background-color:#000000!important}
+.dark .dark\:bg-slate-950{background-color:#000000!important}
+.dark .dark\:bg-slate-950\/70{background-color:#09090b!important}
+.dark .dark\:bg-slate-900{background-color:#0e0e11!important}
+.dark .dark\:bg-slate-900\/90{background-color:rgba(10,10,12,.92)!important}
+.dark .dark\:bg-slate-900\/95{background-color:rgba(10,10,12,.96)!important}
+.dark .dark\:bg-slate-800{background-color:#18181b!important}
+.dark .dark\:bg-slate-800\/60{background-color:rgba(24,24,27,.75)!important}
+.dark .dark\:bg-slate-800\/50{background-color:rgba(24,24,27,.65)!important}
+.dark .dark\:hover\:bg-slate-800:hover{background-color:#222226!important}
+.dark .dark\:hover\:bg-slate-700:hover{background-color:#27272a!important}
+.dark .dark\:border-slate-800{border-color:#222226!important}
+.dark .dark\:border-slate-700{border-color:#2e2e33!important}
+.dark .dark\:divide-slate-800>:not([hidden])~:not([hidden]){border-color:#1f1f23!important}
+.dark .hero-balance-card{background:linear-gradient(135deg,#064e3b 0%,#0b1a15 52%,#0a0a0c 100%)!important;border:1px solid rgba(16,185,129,.26)!important}
+.dark select option{background-color:#0e0e11!important;color:#f4f4f5!important}
