@@ -90,18 +90,15 @@
 .dark .loan-accent-overdue{border-left:4px solid #fbbf24!important}
 .dark .loan-accent-paid{border-left:4px solid rgba(52,211,153,.45)!important}
 
-/* v2.4.0 Amber Gold brand theme (light & AMOLED dark) */
-.hero-balance-card{background:linear-gradient(135deg,#d97706 0%,#b45309 52%,#92400e 100%)!important}
-.dark .hero-balance-card{background:linear-gradient(135deg,#451a03 0%,#1f1307 48%,#0a0a0c 100%)!important;border:1px solid rgba(245,158,11,.32)!important}
-.brand-btn{background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:#fff}
+/* v2.4.1 Emerald Green brand theme (light & True Black AMOLED dark) */
+.hero-balance-card{background:linear-gradient(135deg,#059669 0%,#047857 52%,#0f766e 100%)!important}
+.dark .hero-balance-card{background:linear-gradient(135deg,#064e3b 0%,#0b1a15 52%,#0a0a0c 100%)!important;border:1px solid rgba(16,185,129,.28)!important}
+.brand-btn{background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff}
 .brand-btn:hover{filter:brightness(1.06)}
-.dark .brand-btn{background:linear-gradient(135deg,#f59e0b 0%,#b45309 100%);color:#fff}
-.brand-text{color:#d97706}
-.dark .brand-text{color:#fbbf24}
-.brand-pill{background-color:rgba(254,243,199,.9);color:#b45309}
-.dark .brand-pill{background-color:rgba(245,158,11,.16);color:#fbbf24}
-.brand-gear-active{border-color:#f59e0b!important;background-color:rgba(254,243,199,.85);color:#b45309}
-.dark .brand-gear-active{border-color:#f59e0b!important;background-color:rgba(245,158,11,.18);color:#fbbf24}
-.text-amber-100\/90{color:rgba(254,243,199,.92)}
-.text-amber-100\/80{color:rgba(254,243,199,.82)}
-.text-amber-800{color:#92400e}
+.dark .brand-btn{background:linear-gradient(135deg,#10b981 0%,#047857 100%);color:#fff}
+.brand-text{color:#059669}
+.dark .brand-text{color:#34d399}
+.brand-pill{background-color:rgba(236,253,245,.9);color:#047857}
+.dark .brand-pill{background-color:rgba(16,185,129,.16);color:#34d399}
+.brand-gear-active{border-color:#10b981!important;background-color:rgba(236,253,245,.85);color:#047857}
+.dark .brand-gear-active{border-color:#10b981!important;background-color:rgba(16,185,129,.18);color:#34d399}
